@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.4.2](https://github.com/abinnovision/hatchet-controller/compare/v0.4.1...v0.4.2) (2026-12-23)
+
+
+### Bug Fixes
+
+* **deps:** bump go.opentelemetry.io/otel/trace from 1.44.0 to 1.47.0 ([#39](https://github.com/abinnovision/hatchet-controller/issues/39)) ([503e44e](https://github.com/abinnovision/hatchet-controller/commit/503e44e19f1c59b3acbd3981560680399dc4005b))
+* **deps:** update Go to 1.27.5 and golang.org/x/net to 0.64.0 ([#48](https://github.com/abinnovision/hatchet-controller/issues/48)) ([e16f7ab](https://github.com/abinnovision/hatchet-controller/commit/e16f7ab77cb4116610f8af37f55b7eb584cf0df9))
+
 ## [0.4.1](https://github.com/abinnovision/hatchet-controller/compare/v0.4.0...v0.4.1) (2026-11-13)
 
 
