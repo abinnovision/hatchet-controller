@@ -39,17 +39,6 @@ func hatchetManifest(t *testing.T) string {
 	return strings.ReplaceAll(string(data), "${HATCHET_VERSION}", versions[len(versions)-1])
 }
 
-// manifestImages returns the images referenced by a manifest.
-func manifestImages(manifest string) []string {
-	var images []string
-	for _, line := range strings.Split(manifest, "\n") {
-		if image, ok := strings.CutPrefix(strings.TrimSpace(line), "image:"); ok {
-			images = append(images, strings.TrimSpace(image))
-		}
-	}
-	return images
-}
-
 func repoRoot() string {
 	_, file, _, _ := runtime.Caller(0)
 	return filepath.Join(filepath.Dir(file), "..", "..")
@@ -136,13 +125,8 @@ func TestSmoke(t *testing.T) {
 		}
 	})
 	tool(t, "kind", "create", "cluster", "--name", cluster, "--kubeconfig", kubeconfig, "--wait", "2m")
-	manifest := hatchetManifest(t)
-	for _, image := range append([]string{img}, manifestImages(manifest)...) {
-		if _, err := tryRun("", "docker", "image", "inspect", image); err != nil {
-			run(t, "", "docker", "pull", image)
-		}
-		tool(t, "kind", "load", "docker-image", image, "--name", cluster)
-	}
+	// The cluster pulls the public images itself; only the local build has to be loaded.
+	tool(t, "kind", "load", "docker-image", img, "--name", cluster)
 
 	// Deploy the default kustomization with the NetworkPolicy component and the image override.
 	overlay, err := filepath.EvalSymlinks(t.TempDir())
@@ -170,7 +154,7 @@ func TestSmoke(t *testing.T) {
 	kubectl(t, "-n", "hatchet-controller-system", "rollout", "status", "deployment/hatchet-controller-manager", "--timeout=3m")
 
 	// The hatchet-lite pod waits on the keyset Secret the instance generates for its exchange-token API.
-	run(t, manifest, "kubectl", "apply", "-f", "-")
+	run(t, hatchetManifest(t), "kubectl", "apply", "-f", "-")
 	kubectl(t, "-n", "hatchet", "wait", "hatchetinstance/hatchet", "--for=condition=Ready", "--timeout=2m")
 	kubectl(t, "-n", "hatchet", "rollout", "status", "deployment/postgres", "--timeout=3m")
 	kubectl(t, "-n", "hatchet", "rollout", "status", "deployment/hatchet-lite", "--timeout=5m")
