@@ -3,6 +3,6 @@
 # Hatchet Compat workflow (hack/hatchet-versions.sh).
 v0.84.0    minimum supported version
 # rolling
-v0.109.22  newest patch of the newest minor released 90+ days ago
-v0.121.6   newest patch of the newest minor released 30+ days ago
-v0.126.10  newest release
+v0.110.23  newest patch of the newest minor released 90+ days ago
+v0.122.3   newest patch of the newest minor released 30+ days ago
+v0.127.3   newest release
